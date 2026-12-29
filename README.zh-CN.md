@@ -2,10 +2,11 @@
 
 **[English README (README.md)](./README.md)**
 
+[![CI](https://github.com/pushmop/workbuddy-privacy-guard/actions/workflows/test.yml/badge.svg)](https://github.com/pushmop/workbuddy-privacy-guard/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/pushmop/workbuddy-privacy-guard)](https://github.com/pushmop/workbuddy-privacy-guard/releases/latest)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%20PS%205.1%2B%20%7C%20macOS-informational.svg)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)
-![Tests](https://img.shields.io/badge/tests-46%2F46%20passing-success.svg)
 
 面向腾讯 WorkBuddy 桌面端的**零二进制修改、完全可逆**隐私体检与 NTFS ACL 遥测阻断工具（Windows PowerShell 5.1+ 主推，附 macOS 伴生脚本及多代理平台规则包）。
 
@@ -75,6 +76,8 @@ https://galileotelemetry.tencent.com/ -> http_code=000 exit=35
 ## 快速开始（Windows PowerShell 5.1+）
 
 零外部依赖、零安装、零编译黑盒二进制，源码可直接审阅。
+
+> **免 `git clone` 下载**：不想装 Git 的用户可直接前往 [Releases](https://github.com/pushmop/workbuddy-privacy-guard/releases/latest) 下载 `workbuddy-privacy-guard-v0.1.0.zip`，解压后直接运行 `.\wb-guard.ps1 audit`。
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\wb-guard.ps1 audit

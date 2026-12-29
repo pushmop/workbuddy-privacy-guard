@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-tests:
+    name: Windows (PowerShell 5.1)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Windows unit and NTFS ACL tests
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\win\Run-Tests.ps1
+
+      - name: Smoke-test audit on clean host
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\wb-guard.ps1 audit
+
+      - name: Smoke-test export-rules output
+        shell: powershell
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'wb-rules-out'
+          powershell -NoProfile -ExecutionPolicy Bypass -File .\wb-guard.ps1 export-rules -OutputDir $out
+          $expected = @('shadowrocket.sgmodule', 'clash-mihomo.yaml', 'adguard-home.txt', 'hosts.txt')
+          foreach ($f in $expected) {
+            $p = Join-Path $out $f
+            if (-not (Test-Path -LiteralPath $p -PathType Leaf)) {
+              throw "Missing exported rule file: $p"
+            }
+          }
+          Write-Host "Verified all 4 exported rule files in $out"
+
+  macos-tests:
+    name: macOS (Bash)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run macOS unit tests
+        run: bash tests/macos/test_mac_guard.sh
+
+      - name: Smoke-test audit on clean host
+        run: |
+          bash macos/wb-guard-mac.sh audit \
+            --app-path /tmp/nonexistent-wb.app \
+            --hosts-path /tmp/nonexistent-hosts \
+            --log-path /tmp/nonexistent.log \
+            --qimei-dir /tmp/nonexistent-qimei \
+            --plist-path /tmp/nonexistent.plist

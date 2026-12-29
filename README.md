@@ -2,10 +2,11 @@
 
 **[中文文档 (README.zh-CN.md)](./README.zh-CN.md)**
 
+[![CI](https://github.com/pushmop/workbuddy-privacy-guard/actions/workflows/test.yml/badge.svg)](https://github.com/pushmop/workbuddy-privacy-guard/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/pushmop/workbuddy-privacy-guard)](https://github.com/pushmop/workbuddy-privacy-guard/releases/latest)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%20PS%205.1%2B%20%7C%20macOS-informational.svg)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)
-![Tests](https://img.shields.io/badge/tests-46%2F46%20passing-success.svg)
 
 Zero-binary-modification privacy audit and reversible NTFS ACL telemetry guard for Tencent WorkBuddy Desktop (Windows-first PowerShell 5.1+, plus macOS companion script and multi-proxy rule packs).
 
@@ -75,6 +76,8 @@ https://galileotelemetry.tencent.com/ -> http_code=000 exit=35
 ## Quick Start (Windows PowerShell 5.1+)
 
 No dependencies, no installer, no compiled binaries.
+
+> **No Git?** Download `workbuddy-privacy-guard-v0.1.0.zip` directly from [Releases](https://github.com/pushmop/workbuddy-privacy-guard/releases/latest), extract it, and run `.\wb-guard.ps1 audit`.
 
 ```powershell
 # 1. Read-only audit (no Admin required)
