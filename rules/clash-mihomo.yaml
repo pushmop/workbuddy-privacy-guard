@@ -1,0 +1,10 @@
+# WorkBuddy Privacy Guard - Clash / Mihomo rule-provider (behavior: classical)
+payload:
+  - DOMAIN,tdid.m.qq.com
+  - DOMAIN,snowflake.qq.com
+  - DOMAIN,turingminipro.sparta.html5.qq.com
+  - DOMAIN,secureserver213.sparta.html5.qq.com
+  - DOMAIN,galileotelemetry.tencent.com
+  - DOMAIN,trace.inlong.qq.com
+  - DOMAIN,oth.eve.mdt.qq.com
+  - DOMAIN,beacon.qq.com

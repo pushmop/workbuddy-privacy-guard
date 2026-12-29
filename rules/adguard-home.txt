@@ -1,0 +1,9 @@
+! WorkBuddy Privacy Guard - AdGuard Home custom filtering rules
+||tdid.m.qq.com^
+||snowflake.qq.com^
+||turingminipro.sparta.html5.qq.com^
+||secureserver213.sparta.html5.qq.com^
+||galileotelemetry.tencent.com^
+||trace.inlong.qq.com^
+||oth.eve.mdt.qq.com^
+||beacon.qq.com^

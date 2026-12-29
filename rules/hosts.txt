@@ -1,0 +1,10 @@
+# BEGIN workbuddy-privacy-guard
+0.0.0.0 tdid.m.qq.com
+0.0.0.0 snowflake.qq.com
+0.0.0.0 turingminipro.sparta.html5.qq.com
+0.0.0.0 secureserver213.sparta.html5.qq.com
+0.0.0.0 galileotelemetry.tencent.com
+0.0.0.0 trace.inlong.qq.com
+0.0.0.0 oth.eve.mdt.qq.com
+0.0.0.0 beacon.qq.com
+# END workbuddy-privacy-guard

@@ -1,0 +1,12 @@
+#!name=WorkBuddy-Privacy-Guard
+#!desc=Block WorkBuddy embedded TuringShield/QIMEI fingerprint and Tencent telemetry endpoints
+
+[Rule]
+DOMAIN,tdid.m.qq.com,REJECT
+DOMAIN,snowflake.qq.com,REJECT
+DOMAIN,turingminipro.sparta.html5.qq.com,REJECT
+DOMAIN,secureserver213.sparta.html5.qq.com,REJECT
+DOMAIN,galileotelemetry.tencent.com,REJECT
+DOMAIN,trace.inlong.qq.com,REJECT
+DOMAIN,oth.eve.mdt.qq.com,REJECT
+DOMAIN,beacon.qq.com,REJECT
